@@ -169,7 +169,7 @@
         }).join('') + '</div></div>');
     }
 
-    var version = (window.SOLYARKA_SITE || {}).version || '2.0';
+    var version = (window.SOLYARKA_SITE || {}).version || '5.0';
     parts.push('<div class="modal__foot">' +
       '<a class="btn btn--quiet" href="#download">К разделу загрузки</a>' +
       '<span class="modal__foot-note">Функция доступна в приложении, версия ' +

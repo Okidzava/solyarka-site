@@ -1,11 +1,15 @@
-Папка для установочных файлов приложения Солярка.
+Папка для служебных файлов сайта «Солярка».
 
-1. Положите сюда APK, например: files/solyarka-2.0.apk
-2. В файле scripts/data/releases.data.js укажите:
-   downloadUrl: 'files/solyarka-2.0.apk'
-   date: '2026-01-15'
-   sizeText: '18,4 МБ'
-3. Обновите changelog (список изменений) и, при желании, sha256.
+APK здесь не хранится: установочный файл приложения публикуется
+в GitHub Releases репозитория Okidzava/solyarka-releases.
 
-После этого кнопка «Скачать APK» станет активной автоматически,
-а статус в разделе загрузки сменится на «Доступно».
+Актуальный релиз (Солярка 5.0):
+https://github.com/Okidzava/solyarka-releases/releases/tag/v5.0
+
+Прямая ссылка на APK:
+https://github.com/Okidzava/solyarka-releases/releases/download/v5.0/Solyarka-v5.0-release.apk
+
+Чтобы сайт указывал на новую сборку, обновите поля релиза
+(name, version, date, sizeText, downloadUrl, changelog)
+в файле scripts/data/releases.data.js — кнопка «Скачать APK»
+и статус в разделе загрузки обновятся автоматически.

@@ -5,7 +5,7 @@
 
 window.SOLYARKA_SITE = {
   appName: 'Солярка',
-  version: '2.0',
+  version: '5.0',
 
   /* ---------- Автор ---------- */
   author: {

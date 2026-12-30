@@ -16,12 +16,30 @@
     if (node) node.textContent = value;
   }
 
+  /* Компактный формат дат релиза: ДД.ММ.ГГГГ (например, 30.12.2026) */
+  function pad2(value) {
+    return value < 10 ? '0' + value : String(value);
+  }
+
+  function shortDate(value) {
+    if (!value) return '—';
+    var text = String(value);
+    var iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
+    if (iso) return iso[3] + '.' + iso[2] + '.' + iso[1];
+    var date = new Date(text);
+    if (isNaN(date.getTime())) return text;
+    return pad2(date.getDate()) + '.' + pad2(date.getMonth() + 1) + '.' + date.getFullYear();
+  }
+
   var hasFile = Boolean(current.downloadUrl);
 
   /* ---------------- Основные данные ---------------- */
 
+  /* Название релиза: если в данных оно не указано, остаётся текст из разметки */
+  if (current.name) setText('[data-release-name]', current.name);
+
   setText('[data-release-version]', current.version || '—');
-  setText('[data-release-date]', current.date ? ui.formatDate(current.date) : '—');
+  setText('[data-release-date]', shortDate(current.date));
   setText('[data-release-size]', current.sizeText || '—');
   setText('[data-release-platform]', current.platform || 'Android 8.0+');
 
@@ -55,11 +73,17 @@
       var checksum = current.sha256
         ? '<p class="release__checksum">SHA-256: ' + ui.escape(current.sha256) + '</p>'
         : '';
+      /* Файл лежит во внешнем хранилище (GitHub Releases) или на самом сайте */
+      var isExternal = /^https?:/i.test(current.downloadUrl);
+      var sourceNote = isExternal
+        ? 'Файл загружается из официального релиза на GitHub. '
+        : 'Файл загружается напрямую с сайта. ';
       actionsBox.innerHTML =
         '<a class="btn btn--primary" href="' + ui.escape(current.downloadUrl) + '" download>' +
         'Скачать APK · ' + ui.escape(current.version || '') + '</a>' +
-        '<p class="release__hint">Файл загружается напрямую с сайта. ' +
-        'Перед установкой Android может попросить разрешить установку из этого источника.</p>' +
+        '<p class="release__hint">' + sourceNote +
+        'Перед установкой Android может запросить разрешение на установку приложения ' +
+        'из этого источника.</p>' +
         checksum;
     } else {
       actionsBox.innerHTML =
@@ -79,7 +103,7 @@
     var other = Array.isArray(channels.other) ? channels.other : [];
     var rows = [];
 
-    rows.push(channelRow('Android APK', current.downloadUrl, current.downloadUrl ? 'доступно' : 'готовится'));
+    rows.push(channelRow('Android APK', current.downloadUrl, current.downloadUrl ? 'Доступно' : 'готовится'));
     rows.push(channelRow('Google Play', channels.googlePlay, channels.googlePlay ? 'опубликовано' : 'не опубликовано'));
 
     if (other.length) {
@@ -114,7 +138,7 @@
         'Когда они появятся, список отобразится здесь.</p>';
     } else {
       archiveBox.innerHTML = archive.map(function (item) {
-        var meta = [item.date ? ui.formatDate(item.date) : null, item.sizeText || null]
+        var meta = [item.date ? shortDate(item.date) : null, item.sizeText || null]
           .filter(Boolean).join(' · ');
         var link = item.url
           ? '<a href="' + ui.escape(item.url) + '" download>Скачать</a>'
