@@ -126,6 +126,17 @@ python3 -m http.server 8123
 (`.github/workflows/deploy.yml`). Все пути в проекте относительные, поэтому сайт одинаково
 работает и в корне домена, и в подкаталоге `/solyarka-site/`.
 
+### Публикация (GitHub Pages)
+
+- Источник публикации в настройках репозитория: **GitHub Actions** (`build_type: workflow`), не ветка.
+- Workflow `.github/workflows/deploy.yml`: `checkout` → `configure-pages` → `upload-pages-artifact` (папка `.`,
+  без сборщика и зависимостей) → `deploy-pages`. Права: `contents: read`, `pages: write`, `id-token: write`.
+- `concurrency: pages` с `cancel-in-progress` — новый push отменяет предыдущий деплой.
+- `.nojekyll` лежит в корне: сайт отдаётся как есть, без обработки Jekyll.
+- Все ассеты подключаются относительными путями (`styles/…`, `scripts/…`, `assets/…`), поэтому base path
+  `/solyarka-site/` подхватывается автоматически; в CSS маски и шрифты разрешаются через `url('../assets/…')`.
+- Абсолютные адреса используются только в мета-тегах (`canonical`, `og:url`, `og:image`, `twitter:image`).
+
 Либо `npx serve .`, либо просто открыть `index.html` двойным кликом.
 Для публикации достаточно выложить содержимое папки на любой хостинг статики (GitHub Pages, Netlify, nginx).
 
@@ -199,6 +210,11 @@ python3 -m http.server 8123
 - Отзывы: пустое состояние + ссылка на форму.
 - Все внутренние якорные ссылки ведут на существующие `id`; ошибок в консоли и `pageerror` нет.
 - Синтаксис всех JS-файлов проверен `node --check`; HTML — парсером (дублирующихся `id` и незакрытых тегов нет); CSS — баланс скобок.
+- **Опубликованная версия** (`https://okidzava.github.io/solyarka-site/`) проверена отдельно в headless Chromium:
+  ответ `200`, ни одного `4xx/5xx` среди всех запросов, все ресурсы загружаются из `/solyarka-site/`,
+  шрифты Unbounded / Inter / JetBrains Mono в статусе `loaded`, CSS-маска оленя работает,
+  каталог (28 карточек, фильтры 9/4/28), меню, переход к `#features`, окно функции, валидация формы,
+  честные состояния отзывов и загрузки — без ошибок; на 360–1920 px горизонтальной прокрутки нет.
 
 ---
 
