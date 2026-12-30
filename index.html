@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Солярка — не инновация, а удобство для каждого</title>
+  <meta name="description" content="Солярка — Android-приложение, которое объединяет учёбу, полезные инструменты, развлечения и персонализацию в одном месте: расписание, заметки, посещаемость, калькулятор, мини-игры и не только.">
+  <meta name="author" content="Godem.komp">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta name="color-scheme" content="dark">
+  <!-- canonical / Open Graph используют абсолютный адрес опубликованного сайта -->
+  <link rel="canonical" href="https://okidzava.github.io/solyarka-site/">
+
+  <!-- Open Graph / мессенджеры -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Солярка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://okidzava.github.io/solyarka-site/">
+  <meta property="og:title" content="Солярка — не инновация, а удобство для каждого">
+  <meta property="og:description" content="Одно приложение. Множество полезных возможностей. Всё необходимое для учёбы, повседневных задач и отдыха — в одном месте.">
+  <meta property="og:image" content="https://okidzava.github.io/solyarka-site/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Солярка — не инновация, а удобство для каждого">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Солярка — не инновация, а удобство для каждого">
+  <meta name="twitter:description" content="Учёба, инструменты, развлечения и персонализация в одном Android-приложении.">
+  <meta name="twitter:image" content="https://okidzava.github.io/solyarka-site/assets/img/og-cover.png">
+
+  <!-- Иконки -->
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Ранний флаг для анимаций появления: если JS не загрузится, контент останется видимым -->
+  <script>document.documentElement.className = 'js';</script>
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-900-cyrillic.woff2" crossorigin>
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<!-- ============================ ХЕДЕР ============================ -->
+<header class="site-header" id="site-header">
+  <button class="menu-btn" id="menu-toggle" type="button"
+          aria-controls="site-menu" aria-expanded="false" aria-label="Открыть меню">
+    <span class="menu-btn__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <a class="brand" href="#home" aria-label="Солярка — на главную">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__text">СОЛЯРКА</span>
+  </a>
+
+  <p class="header__meta mono">v2.0 · ANDROID</p>
+</header>
+
+<!-- ============================ МЕНЮ ============================ -->
+<div class="drawer-scrim" id="drawer-scrim" data-close-menu hidden></div>
+
+<aside class="drawer" id="site-menu" aria-label="Меню сайта" aria-hidden="true">
+  <div class="drawer__head">
+    <span class="drawer__brand mono">МЕНЮ</span>
+    <button class="drawer__close" type="button" data-close-menu aria-label="Закрыть меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="drawer__nav" aria-label="Основная навигация">
+    <a class="drawer__link" href="#home" data-nav="home">
+      <span class="drawer__num mono">01</span>
+      <span class="drawer__label">Главная</span>
+      <span class="drawer__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="drawer__link" href="#features" data-nav="features">
+      <span class="drawer__num mono">02</span>
+      <span class="drawer__label">Возможности</span>
+      <span class="drawer__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="drawer__link" href="#download" data-nav="download">
+      <span class="drawer__num mono">03</span>
+      <span class="drawer__label">Скачать</span>
+      <span class="drawer__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="drawer__link" href="#about-author" data-nav="about-author">
+      <span class="drawer__num mono">04</span>
+      <span class="drawer__label">О проекте</span>
+      <span class="drawer__arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <div class="drawer__foot">
+    <p class="drawer__slogan">«Не инновация, а удобство для каждого»</p>
+    <p class="drawer__note mono">СОЛЯРКА · ВЕРСИЯ 2.0</p>
+  </div>
+</aside>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="home" data-section="home">
+    <div class="container hero__grid">
+      <p class="eyebrow mono" data-reveal>
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        ANDROID · ВЕРСИЯ 2.0
+      </p>
+
+      <h1 class="hero__title" data-reveal>СОЛЯРКА</h1>
+
+      <div class="hero__body">
+        <div class="hero__intro">
+          <p class="hero__slogan" data-reveal>«Не инновация, а удобство для каждого»</p>
+
+          <p class="hero__lead" data-reveal>
+            Одно приложение. Множество полезных возможностей. Всё необходимое
+            для учёбы, повседневных задач и отдыха — в одном месте.
+          </p>
+
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--primary" href="#about-app">
+              Познакомиться с Соляркой
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="#features">Возможности приложения</a>
+          </div>
+
+          <dl class="hero__facts" data-reveal>
+            <div class="hero__fact">
+              <dt class="mono">НАПРАВЛЕНИЯ</dt>
+              <dd>4</dd>
+            </div>
+            <div class="hero__fact">
+              <dt class="mono">КАРТОЧЕК В КАТАЛОГЕ</dt>
+              <dd data-catalog-count>—</dd>
+            </div>
+            <div class="hero__fact">
+              <dt class="mono">ПЛАТФОРМА</dt>
+              <dd>Android 8.0+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="orbit">
+            <svg class="orbit__ring" viewBox="0 0 420 420" fill="none">
+              <circle cx="210" cy="210" r="200" stroke="rgba(255,215,0,.34)" stroke-width="1"/>
+              <circle cx="210" cy="210" r="158" stroke="rgba(255,255,255,.09)" stroke-width="1" stroke-dasharray="2 8"/>
+              <circle cx="210" cy="210" r="104" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+            </svg>
+            <span class="orbit__core"></span>
+            <span class="orbit__deer"></span>
+
+            <span class="orbit__node orbit__node--1"><b class="mono">01</b>Учёба</span>
+            <span class="orbit__node orbit__node--2"><b class="mono">02</b>Инструменты</span>
+            <span class="orbit__node orbit__node--3"><b class="mono">03</b>Развлечения</span>
+            <span class="orbit__node orbit__node--4"><b class="mono">04</b>Персонализация</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="hero__scroll mono" href="#about-app" aria-label="Прокрутить к разделу о приложении">
+      <span aria-hidden="true">↓</span> ЛИСТАЙТЕ ДАЛЬШЕ
+    </a>
+  </section>
+
+  <!-- ============================ ЧТО ТАКОЕ СОЛЯРКА ============================ -->
+  <section class="section about-app" id="about-app" data-section="about-app" aria-labelledby="about-app-title">
+    <div class="container">
+      <header class="section__head">
+        <span class="section__index mono">01</span>
+        <h2 class="section__title" id="about-app-title" data-reveal>Что такое Солярка?</h2>
+        <p class="section__lead" data-reveal>
+          Солярка — это многофункциональное приложение, созданное для объединения
+          полезных инструментов и возможностей в одном удобном пространстве.
+          Вместо необходимости постоянно переключаться между разными приложениями
+          пользователь получает единое место для учёбы, организации дел,
+          развлечений и повседневных задач.
+        </p>
+      </header>
+
+      <div class="directions">
+        <button class="direction" type="button" data-jump-category="study" data-reveal>
+          <span class="direction__index mono">01</span>
+          <span class="direction__title">Учёба и организация</span>
+          <span class="direction__desc">Расписание, заметки, посещаемость, привычки, экзамены, лаборатория</span>
+          <span class="direction__count mono" data-count-for="study">—</span>
+        </button>
+        <button class="direction" type="button" data-jump-category="tools" data-reveal>
+          <span class="direction__index mono">02</span>
+          <span class="direction__title">Инструменты</span>
+          <span class="direction__desc">Калькулятор, будильник и таймер, ведомость, финансы, терминал</span>
+          <span class="direction__count mono" data-count-for="tools">—</span>
+        </button>
+        <button class="direction" type="button" data-jump-category="fun" data-reveal>
+          <span class="direction__index mono">03</span>
+          <span class="direction__title">Развлечения</span>
+          <span class="direction__desc">Мини-игры, достижения, внутренняя система наград</span>
+          <span class="direction__count mono" data-count-for="fun">—</span>
+        </button>
+        <button class="direction" type="button" data-jump-category="extra" data-reveal>
+          <span class="direction__index mono">04</span>
+          <span class="direction__title">Дополнительно</span>
+          <span class="direction__desc">Темы, форматы меню, фон, режимы работы, профиль</span>
+          <span class="direction__count mono" data-count-for="extra">—</span>
+        </button>
+      </div>
+
+      <p class="about-app__note" data-reveal>
+        <span class="mono">ФАКТ</span>
+        Приложение работает без интернета, а данные хранятся только на устройстве.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ ПОЧЕМУ СТОИТ ПОПРОБОВАТЬ ============================ -->
+  <section class="section why" id="why" data-section="why" aria-labelledby="why-title">
+    <div class="container">
+      <header class="section__head">
+        <span class="section__index mono">02</span>
+        <h2 class="section__title" id="why-title" data-reveal>Почему стоит попробовать?</h2>
+      </header>
+
+      <ul class="why__grid">
+        <li class="why-card" data-reveal>
+          <span class="why-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M17.25 13.5v7.5M13.5 17.25H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3 class="why-card__title">Всё в одном месте</h3>
+          <p class="why-card__text">Полезные инструменты и развлечения объединены в одном приложении.</p>
+        </li>
+
+        <li class="why-card" data-reveal>
+          <span class="why-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v6M12 15v6M3 12h6M15 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <h3 class="why-card__title">Удобство</h3>
+          <p class="why-card__text">Не нужно постоянно переключаться между множеством разных сервисов.</p>
+        </li>
+
+        <li class="why-card" data-reveal>
+          <span class="why-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 8h10M18 8h2M4 16h2M10 16h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="16" cy="8" r="2.2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="8" cy="16" r="2.2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <h3 class="why-card__title">Персонализация</h3>
+          <p class="why-card__text">Возможность адаптировать интерфейс под собственные предпочтения.</p>
+        </li>
+
+        <li class="why-card" data-reveal>
+          <span class="why-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="8" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M15 4.5l3.5 3.5L15 11.5 11.5 8 15 4.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M4 18l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3 class="why-card__title">Разнообразие</h3>
+          <p class="why-card__text">Учебные инструменты, полезные функции и развлечения — всё в одном приложении.</p>
+        </li>
+
+        <li class="why-card" data-reveal>
+          <span class="why-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 4h14v15l-7-3.5L5 19V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M9 9.5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3 class="why-card__title">Практичность</h3>
+          <p class="why-card__text">Приложение ориентировано на реальные повседневные задачи.</p>
+        </li>
+
+        <li class="why-card" data-reveal>
+          <span class="why-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 20h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M6 16l4.5-4.5 3 3L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 12V8h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3 class="why-card__title">Развитие</h3>
+          <p class="why-card__text">Проект развивается и может получать новые возможности и улучшения.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ КАТАЛОГ ВОЗМОЖНОСТЕЙ ============================ -->
+  <section class="section catalog" id="features" data-section="features" aria-labelledby="features-title">
+    <div class="container">
+      <header class="section__head section__head--split">
+        <div>
+          <span class="section__index mono">03</span>
+          <h2 class="section__title" id="features-title" data-reveal>Возможности Солярки</h2>
+        </div>
+        <p class="section__lead section__lead--tight" data-reveal>
+          Каталог собран по актуальной сборке 2.0: здесь только те функции, которые
+          действительно есть в приложении. Нажмите на карточку — откроется подробное описание.
+        </p>
+      </header>
+
+      <div class="catalog__toolbar" data-reveal>
+        <div class="chips" id="catalog-filters" role="group" aria-label="Фильтр по направлениям"></div>
+        <p class="catalog__status mono" id="catalog-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="catalog__grid" id="catalog-grid"></div>
+
+      <noscript>
+        <p class="catalog__noscript">
+          Каталог возможностей собирается с помощью JavaScript. Включите его,
+          чтобы увидеть все карточки функций.
+        </p>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- ============================ ОТЗЫВЫ ============================ -->
+  <section class="section reviews" id="reviews" data-section="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <header class="section__head section__head--split">
+        <div>
+          <span class="section__index mono">04</span>
+          <h2 class="section__title" id="reviews-title" data-reveal>Что говорят о Солярке</h2>
+        </div>
+        <p class="section__lead section__lead--tight" data-reveal>
+          Здесь публикуются только реальные отзывы, прошедшие проверку.
+          Мы не добавляем выдуманные имена и оценки.
+        </p>
+      </header>
+
+      <div class="reviews__list" id="reviews-list" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============================ СКАЧАТЬ ============================ -->
+  <section class="section download" id="download" data-section="download" aria-labelledby="download-title">
+    <div class="container">
+      <header class="section__head">
+        <span class="section__index mono">05</span>
+        <h2 class="section__title" id="download-title" data-reveal>Солярка всегда под рукой</h2>
+        <p class="section__lead" data-reveal>
+          Раздел загрузки показывает только проверенные файлы. Если сборка ещё
+          не опубликована, кнопка честно сообщает об этом — никаких «пустых» ссылок.
+        </p>
+      </header>
+
+      <article class="release" data-reveal aria-labelledby="release-name">
+        <div class="release__main">
+          <div class="release__head">
+            <img class="release__icon" src="assets/img/icon-192.png" width="64" height="64"
+                 alt="Иконка приложения Солярка" loading="lazy" decoding="async">
+            <div class="release__titles">
+              <h3 class="release__name" id="release-name">Солярка</h3>
+              <p class="release__tagline">
+                Расписание колледжа, личные планы, заметки, посещаемость
+                и статистика в одном приложении.
+              </p>
+            </div>
+            <span class="status status--pending" data-release-status>Скоро появится</span>
+          </div>
+
+          <dl class="release__meta">
+            <div class="release__meta-item">
+              <dt class="mono">ВЕРСИЯ</dt>
+              <dd data-release-version>2.0</dd>
+            </div>
+            <div class="release__meta-item">
+              <dt class="mono">ОБНОВЛЕНО</dt>
+              <dd data-release-date>—</dd>
+            </div>
+            <div class="release__meta-item">
+              <dt class="mono">РАЗМЕР ФАЙЛА</dt>
+              <dd data-release-size>—</dd>
+            </div>
+            <div class="release__meta-item">
+              <dt class="mono">ПЛАТФОРМА</dt>
+              <dd data-release-platform>Android 8.0+</dd>
+            </div>
+          </dl>
+
+          <div class="release__changelog" data-release-changelog hidden></div>
+
+          <div class="release__actions" data-release-actions>
+            <span class="btn btn--primary is-disabled" aria-disabled="true" data-release-button>
+              Скачать APK — скоро появится
+            </span>
+            <p class="release__hint" data-release-hint>
+              Установочный файл ещё не опубликован. Ссылка появится здесь сразу
+              после того, как сборка будет выложена.
+            </p>
+          </div>
+        </div>
+
+        <aside class="release__channels" aria-labelledby="channels-title">
+          <h3 class="channels__title mono" id="channels-title">КАНАЛЫ РАСПРОСТРАНЕНИЯ</h3>
+          <ul class="channels" data-release-channels>
+            <li class="channel">
+              <span class="channel__name">Android APK</span>
+              <span class="channel__state">готовится</span>
+            </li>
+            <li class="channel">
+              <span class="channel__name">Google Play</span>
+              <span class="channel__state">не опубликовано</span>
+            </li>
+            <li class="channel">
+              <span class="channel__name">Другие источники</span>
+              <span class="channel__state">нет ссылок</span>
+            </li>
+          </ul>
+          <p class="channels__note">
+            Публикуются только официальные ссылки. Сторонние сборки
+            не гарантируют работу приложения.
+          </p>
+        </aside>
+      </article>
+
+      <div class="download__grid">
+        <article class="panel" data-reveal aria-labelledby="archive-title">
+          <h3 class="panel__title" id="archive-title">Архив версий</h3>
+          <div class="archive" data-release-archive>
+            <p class="archive__empty">
+              Проверенных файлов предыдущих версий пока нет. Когда они появятся,
+              список отобразится здесь.
+            </p>
+          </div>
+        </article>
+
+        <article class="panel" data-reveal aria-labelledby="install-title">
+          <h3 class="panel__title" id="install-title">Как установить APK</h3>
+          <ol class="steps">
+            <li class="steps__item">
+              <span class="steps__num mono">01</span>
+              Скачайте файл на устройство Android.
+            </li>
+            <li class="steps__item">
+              <span class="steps__num mono">02</span>
+              Откройте файл и разрешите установку из этого источника, если система попросит.
+            </li>
+            <li class="steps__item">
+              <span class="steps__num mono">03</span>
+              Подтвердите установку — после этого Солярка появится в списке приложений.
+            </li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ О ПРОЕКТЕ / АВТОР ============================ -->
+  <section class="section author" id="about-author" data-section="about-author" aria-labelledby="author-title">
+    <div class="container">
+      <header class="section__head">
+        <span class="section__index mono">06</span>
+        <h2 class="section__title" id="author-title" data-reveal>За Соляркой стоит идея</h2>
+      </header>
+
+      <div class="author__grid">
+        <div class="author__story">
+          <p class="author__lead" data-reveal>
+            Солярка появилась из желания объединить множество полезных
+            возможностей в одном приложении.
+          </p>
+          <p class="author__text" data-reveal>
+            Цель проекта — не просто создать ещё один сервис, а сделать инструмент,
+            которым действительно удобно пользоваться каждый день.
+          </p>
+          <p class="author__text" data-reveal>
+            Проект развивается благодаря экспериментам, обратной связи и стремлению
+            постоянно улучшать пользовательский опыт.
+          </p>
+
+          <dl class="author__facts">
+            <div class="author__fact" data-reveal>
+              <dt class="mono">ИДЕЯ</dt>
+              <dd>Одно место для учёбы, дел и отдыха вместо десятка разрозненных приложений.</dd>
+            </div>
+            <div class="author__fact" data-reveal>
+              <dt class="mono">ПОДХОД</dt>
+              <dd>Практичность и персонализация: интерфейс подстраивается под привычки пользователя.</dd>
+            </div>
+            <div class="author__fact" data-reveal>
+              <dt class="mono">РАЗВИТИЕ</dt>
+              <dd>Новые возможности появляются постепенно — на основе экспериментов и обратной связи.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="author-card" data-reveal aria-label="Информация об авторе">
+          <div class="author-card__avatar" aria-hidden="true">
+            <span class="author-card__mark"></span>
+          </div>
+          <p class="author-card__name">Godem.komp</p>
+          <p class="author-card__role mono">АВТОР ПРОЕКТА</p>
+          <p class="author-card__bio">
+            Автор и разработчик Солярки. Делает приложение один — от идеи
+            и интерфейса до сборки. Псевдоним используется как подпись проекта.
+          </p>
+          <ul class="author-card__list">
+            <li><span class="mono">ПРИЛОЖЕНИЕ</span><span>Солярка, версия 2.0</span></li>
+            <li><span class="mono">ПЛАТФОРМА</span><span>Android 8.0 и новее</span></li>
+            <li><span class="mono">ПАКЕТ</span><span>com.godem.solyarka</span></li>
+          </ul>
+          <p class="author-card__note">
+            Фотография автора не опубликована: вместо неё используется фирменный знак Солярки.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ФОРМА ОТЗЫВА ============================ -->
+  <section class="section feedback" id="feedback" data-section="feedback" aria-labelledby="feedback-title">
+    <div class="container">
+      <div class="feedback__grid">
+        <div class="feedback__intro">
+          <span class="section__index mono">07</span>
+          <h2 class="section__title" id="feedback-title" data-reveal>Твоё мнение имеет значение</h2>
+          <p class="section__lead section__lead--tight" data-reveal>
+            Расскажи, что тебе понравилось, чего не хватает и что можно сделать
+            лучше. Обратная связь помогает развивать Солярку.
+          </p>
+
+          <ul class="feedback__notes">
+            <li class="feedback__note" data-reveal>
+              <span class="mono">ПРОВЕРКА</span>
+              Сообщение проходит проверку заполнения и длины текста.
+            </li>
+            <li class="feedback__note" data-reveal>
+              <span class="mono">МОДЕРАЦИЯ</span>
+              Публично показываются только одобренные отзывы.
+            </li>
+            <li class="feedback__note" data-reveal>
+              <span class="mono">ЧЕСТНОСТЬ</span>
+              Подтверждение появляется только после реального сохранения отзыва.
+            </li>
+          </ul>
+
+          <div class="feedback__contacts" data-contacts></div>
+        </div>
+
+        <form class="form" id="feedback-form" novalidate data-feedback-form>
+          <div class="form__banner" data-form-banner role="status">
+            <strong>Приём отзывов пока не подключён.</strong>
+            Форма уже проверяет поля, но серверная часть ещё не настроена,
+            поэтому отзыв не будет сохранён.
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="fb-name">Имя или псевдоним</label>
+            <input class="field__input" id="fb-name" name="name" type="text"
+                   maxlength="40" required autocomplete="nickname"
+                   placeholder="Например: Иван или solar_fan"
+                   aria-describedby="fb-name-error">
+            <p class="field__error" id="fb-name-error" data-error-for="name"></p>
+          </div>
+
+          <fieldset class="field field--rating">
+            <legend class="field__label">Оценка</legend>
+            <div class="rating" data-rating>
+              <input class="rating__input" type="radio" id="fb-rating-5" name="rating" value="5">
+              <label class="rating__star" for="fb-rating-5"><span class="sr-only">5 из 5</span></label>
+              <input class="rating__input" type="radio" id="fb-rating-4" name="rating" value="4">
+              <label class="rating__star" for="fb-rating-4"><span class="sr-only">4 из 5</span></label>
+              <input class="rating__input" type="radio" id="fb-rating-3" name="rating" value="3">
+              <label class="rating__star" for="fb-rating-3"><span class="sr-only">3 из 5</span></label>
+              <input class="rating__input" type="radio" id="fb-rating-2" name="rating" value="2">
+              <label class="rating__star" for="fb-rating-2"><span class="sr-only">2 из 5</span></label>
+              <input class="rating__input" type="radio" id="fb-rating-1" name="rating" value="1">
+              <label class="rating__star" for="fb-rating-1"><span class="sr-only">1 из 5</span></label>
+            </div>
+            <p class="field__error" id="fb-rating-error" data-error-for="rating"></p>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="fb-text">Текст отзыва</label>
+            <textarea class="field__input field__input--area" id="fb-text" name="text" rows="6"
+                      maxlength="1000" required minlength="10"
+                      placeholder="Что понравилось, чего не хватает, что улучшить"
+                      aria-describedby="fb-text-error fb-text-counter"></textarea>
+            <div class="field__foot">
+              <p class="field__error" id="fb-text-error" data-error-for="text"></p>
+              <p class="field__counter mono" id="fb-text-counter">
+                <span data-counter>0</span> / 1000
+              </p>
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="fb-website">Не заполняйте это поле</label>
+            <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit" data-submit>Отправить отзыв</button>
+            <p class="form__result" data-form-result role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ ФУТЕР ============================ -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#home">СОЛЯРКА</a>
+        <p class="footer__slogan">«Не инновация, а удобство для каждого»</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Быстрые ссылки">
+        <a href="#home">Главная</a>
+        <a href="#about-app">О приложении</a>
+        <a href="#features">Возможности</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#about-author">О проекте</a>
+        <a href="#feedback">Оставить отзыв</a>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__col-title mono">СКАЧАТЬ</p>
+        <a class="footer__link" href="#download">Раздел загрузки</a>
+        <p class="footer__muted" data-footer-release>Сборка 2.0 · скоро появится</p>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__col-title mono">КОНТАКТЫ</p>
+        <div data-footer-contacts>
+          <p class="footer__muted">Контакты пока не указаны.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© <span data-year>2026</span> Солярка · автор Godem.komp</p>
+      <div class="footer__legal" data-footer-legal>
+        <p class="footer__muted">Юридические документы пока не подготовлены.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ ОКНО ФУНКЦИИ ============================ -->
+<div class="modal" id="feature-modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true"
+       aria-labelledby="modal-title" aria-describedby="modal-subtitle" tabindex="-1">
+    <header class="modal__head">
+      <p class="modal__category mono" data-modal-category></p>
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+    <div class="modal__body" data-modal-body></div>
+  </div>
+</div>
+
+<script src="scripts/data/site.data.js" defer></script>
+<script src="scripts/data/features.data.js" defer></script>
+<script src="scripts/data/releases.data.js" defer></script>
+<script src="scripts/data/reviews.data.js" defer></script>
+<script src="scripts/ui.js" defer></script>
+<script src="scripts/app.js" defer></script>
+<script src="scripts/catalog.js" defer></script>
+<script src="scripts/reviews.js" defer></script>
+<script src="scripts/download.js" defer></script>
+<script src="scripts/feedback.js" defer></script>
+</body>
+</html>

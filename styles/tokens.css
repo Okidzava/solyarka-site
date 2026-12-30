@@ -1,0 +1,92 @@
+/* =========================================================
+   СОЛЯРКА — дизайн-токены
+   Единый источник цветов, типографики, ритма и анимаций.
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Палитра ---------- */
+  --ink-0: #0a0a0b;   /* основной фон */
+  --ink-1: #0e0e10;   /* фон панелей */
+  --ink-2: #131316;   /* карточки */
+  --ink-3: #191920;   /* поднятые поверхности */
+  --line: #22222a;    /* тонкие разделители */
+  --line-2: #2f2f39;  /* акцентированные рамки */
+
+  --text: #f2f2f4;
+  --text-dim: #a1a1ab;
+  --text-faint: #6e6e79;
+
+  --accent: #ffd700;          /* фирменное золото Солярки */
+  --accent-soft: rgba(255, 215, 0, .14);
+  --accent-line: rgba(255, 215, 0, .38);
+  --accent-ink: #0a0a0b;      /* текст на акценте */
+
+  --ok: #4ade80;
+  --warn: #ffb020;
+  --danger: #ff6b6b;
+
+  /* Иконка звезды для рейтинга (используется как CSS-маска) */
+  --star-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.5l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.56l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96z' fill='%23000'/></svg>");
+
+  /* ---------- Типографика ---------- */
+  --font-display: 'Unbounded', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --fs-display: clamp(1.95rem, 13.4vw, 11.5rem);
+  --fs-h2: clamp(1.9rem, 1.1rem + 3.4vw, 3.6rem);
+  --fs-h3: clamp(1.12rem, .98rem + .7vw, 1.5rem);
+  --fs-lead: clamp(1rem, .93rem + .45vw, 1.22rem);
+  --fs-body: clamp(.95rem, .9rem + .18vw, 1.03rem);
+  --fs-small: clamp(.82rem, .8rem + .1vw, .9rem);
+  --fs-mono: clamp(.68rem, .64rem + .16vw, .78rem);
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.35;
+  --lh-body: 1.62;
+
+  /* ---------- Ритм ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 40px;
+  --sp-8: 56px;
+  --sp-9: 72px;
+  --sp-10: 104px;
+
+  --gutter: clamp(18px, 4.2vw, 56px);
+  --maxw: 1280px;
+  --maxw-narrow: 980px;
+  --section-y: clamp(64px, 8.2vw, 132px);
+  --header-h: 68px;
+
+  /* ---------- Радиусы ---------- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-pill: 999px;
+
+  /* ---------- Тени и слои ---------- */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, .03), 0 18px 40px -24px rgba(0, 0, 0, .9);
+  --shadow-2: 0 40px 90px -40px rgba(0, 0, 0, .95);
+  --z-header: 60;
+  --z-drawer: 80;
+  --z-scrim: 70;
+  --z-modal: 100;
+  --z-skip: 120;
+
+  /* ---------- Анимации ---------- */
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
+  --dur-4: 720ms;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}

@@ -1,0 +1,23 @@
+# Служебный мусор ОС и редакторов
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.bak
+
+# Локальные окружения и кэши
+.env
+.env.*
+node_modules/
+.cache/
+
+# Тестовые артефакты и отладочные скриншоты
+/tmp/
+/shots/
+/screenshots/
