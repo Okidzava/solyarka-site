@@ -692,6 +692,9 @@
   width: 1px;
   height: 1px;
   opacity: 0;
+  /* скрытый input не должен перехватывать клики по звёздам;
+     фокус с клавиатуры при этом сохраняется */
+  pointer-events: none;
 }
 
 .rating__star {
